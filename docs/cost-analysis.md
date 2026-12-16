@@ -10,6 +10,10 @@ python -X utf8 -m benchmarks.cache_cost
 
 각 조건을 새 Python 프로세스에서 실행해 입력을 만들고 저장한 뒤 GC를 한 번 수행했습니다. `tracemalloc` 추적을 시작한 직후와 저장이 끝난 시점의 현재 할당 바이트 차이를 읽었습니다. 측정 범위는 **Python에서 추적 가능한 할당**입니다. [Python 추적 메모리 API](https://docs.python.org/3.12/library/tracemalloc.html#tracemalloc.get_traced_memory)
 
+![키 1만 개에서 UTF-8 키·값 합계는 0.32MB, 해시맵 단독은 2.23MB, TTL 없는 저장소는 4.79MB, 전체 키에 TTL을 적용한 저장소는 6.67MB입니다.](../assets/retained-memory.svg)
+
+차트는 키 1만 개의 값을 MB 단위로 보여줍니다. 바이트 단위 원본은 아래 표에서 확인할 수 있습니다.
+
 | 비교 기준 | 1,000개(B) | 10,000개(B) |
 | --- | ---: | ---: |
 | 키·값의 UTF-8 합계 | 32,000 | 320,000 |

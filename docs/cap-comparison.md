@@ -2,6 +2,8 @@
 
 빈 저장소 두 개에서 기본 LRU를 사용했습니다. `a`, `b`, `c`, `d`는 모두 키 1바이트와 값 2바이트로 이루어진 쌍입니다. `a`, `b`를 넣은 뒤 `GET a`를 실행해 `b`가 먼저 비워질 순서로 만들었습니다. 중간의 `EXISTS`, `KEYS`, `INFO memory`는 LRU 순서를 바꾸지 않습니다.
 
+[12바이트 실행](#12바이트로-시작한-실행) · [6바이트 실행](#6바이트로-시작한-실행) · [상한을 바꾼 결과](#상한을-줄이고-다시-늘렸을-때)
+
 | 확인 시점 | 상한 12B | 상한 6B |
 | --- | --- | --- |
 | `SET c 12` 직후 | 사용 9B · 제거 0 · `a`, `b`, `c` | 사용 6B · 제거 1 · `b` 제거 · `a`, `c` 유지 |
@@ -21,6 +23,9 @@
 ```sh
 python -X utf8 -m tests.evidence cap-full
 ```
+
+<details>
+<summary>12바이트 실행 입력</summary>
 
 <!-- evidence:cap-full-input:start -->
 
@@ -56,6 +61,8 @@ quit
 ```
 
 <!-- evidence:cap-full-input:end -->
+
+</details>
 
 <!-- evidence:cap-full-output:start -->
 
@@ -113,6 +120,9 @@ evicted_keys:2
 python -X utf8 -m tests.evidence cap-half
 ```
 
+<details>
+<summary>6바이트 실행 입력</summary>
+
 <!-- evidence:cap-half-input:start -->
 
 ```text
@@ -137,6 +147,8 @@ quit
 ```
 
 <!-- evidence:cap-half-input:end -->
+
+</details>
 
 <!-- evidence:cap-half-output:start -->
 

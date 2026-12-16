@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="240" viewBox="0 0 560 192" role="img" aria-labelledby="title description">
+  <title id="title">같은 입력에서 상한별로 남는 키</title>
+  <desc id="description">12바이트에서 남은 키는 a, b, c, d. 제거 순서는 없음. 6바이트에서 남은 키는 c, d. 제거 순서는 b → a.</desc>
+  <rect x=".5" y=".5" width="559" height="191" rx="14" fill="#111E2A" stroke="#667B8D"/>
+  <g font-family="Segoe UI, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="600" fill="#D2DEE8">
+    <text x="28" y="41">상한</text>
+    <text x="145" y="41">남은 키</text>
+    <text x="401" y="41">제거 순서</text>
+  </g>
+  <path d="M28 57h504 M28 121h504" stroke="#476173"/>
+  <text x="28" y="96" font-family="ui-monospace, Consolas, Liberation Mono, monospace" font-size="26" font-weight="700" fill="#F2F7FA">12 B</text>
+  <rect x="145" y="69" width="38" height="37" rx="7" fill="#1D413E" stroke="#569788"/>
+  <text x="164" y="96" font-family="ui-monospace, Consolas, Liberation Mono, monospace" font-size="24" font-weight="700" fill="#9CEBD3" text-anchor="middle">a</text>
+  <rect x="193" y="69" width="38" height="37" rx="7" fill="#1D413E" stroke="#569788"/>
+  <text x="212" y="96" font-family="ui-monospace, Consolas, Liberation Mono, monospace" font-size="24" font-weight="700" fill="#9CEBD3" text-anchor="middle">b</text>
+  <rect x="241" y="69" width="38" height="37" rx="7" fill="#1D413E" stroke="#569788"/>
+  <text x="260" y="96" font-family="ui-monospace, Consolas, Liberation Mono, monospace" font-size="24" font-weight="700" fill="#9CEBD3" text-anchor="middle">c</text>
+  <rect x="289" y="69" width="38" height="37" rx="7" fill="#1D413E" stroke="#569788"/>
+  <text x="308" y="96" font-family="ui-monospace, Consolas, Liberation Mono, monospace" font-size="24" font-weight="700" fill="#9CEBD3" text-anchor="middle">d</text>
+  <text x="401" y="96" font-family="Segoe UI, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="600" fill="#E3EDF5">없음</text>
+  <text x="28" y="160" font-family="ui-monospace, Consolas, Liberation Mono, monospace" font-size="26" font-weight="700" fill="#F2F7FA">6 B</text>
+  <rect x="145" y="133" width="38" height="37" rx="7" fill="#1D413E" stroke="#569788"/>
+  <text x="164" y="160" font-family="ui-monospace, Consolas, Liberation Mono, monospace" font-size="24" font-weight="700" fill="#9CEBD3" text-anchor="middle">c</text>
+  <rect x="193" y="133" width="38" height="37" rx="7" fill="#1D413E" stroke="#569788"/>
+  <text x="212" y="160" font-family="ui-monospace, Consolas, Liberation Mono, monospace" font-size="24" font-weight="700" fill="#9CEBD3" text-anchor="middle">d</text>
+  <text x="401" y="160" font-family="Segoe UI, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="600" fill="#FFCD8D">b → a</text>
+</svg>

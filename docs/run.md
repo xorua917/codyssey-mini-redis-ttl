@@ -19,7 +19,8 @@ python -X utf8 -m tests.evidence run
 
 이어서 각각 37바이트인 `note` 추가와 39바이트인 `fruit` 덮어쓰기는 지정된 OOM을 반환했습니다. 두 오류 바로 뒤에도 19바이트와 제거 1건이 유지됐고, 기존 `fruit`는 `"apple"`로 조회됐습니다.
 
-## 입력
+<details>
+<summary>입력 원문 보기</summary>
 
 <!-- evidence:run-input:start -->
 
@@ -46,6 +47,8 @@ quit
 ```
 
 <!-- evidence:run-input:end -->
+
+</details>
 
 ## 표준 출력
 
