@@ -13,24 +13,27 @@ RUN_INPUT = (
     "CONFIG SET maxmemory 20",
     "SET color red",
     "SET fruit apple",
+    "INFO memory",
     "SET city seoul",
+    "INFO memory",
     "GET color",
     "GET fruit",
     "GET city",
-    "INFO memory",
     "SET note this-value-is-longer-than-the-cap",
+    "INFO memory",
     "EXPIRE fruit 5",
     "SET fruit this-update-is-longer-than-the-cap",
+    "INFO memory",
     "GET fruit",
     "TTL fruit",
     "TTL city",
     "TTL color",
-    "INFO memory",
     "quit",
 )
 LIMIT_INPUT = (
     "CONFIG SET maxmemory 12",
-    *(line for key in "abcdef" for line in (f"SET {key} 12345", "INFO memory")),
+    "INFO memory",
+    *(line for key in "abcdef" for line in (f"SET {key} 12345", "INFO memory", "KEYS")),
     *(f"GET {key}" for key in "abcdef"),
     "DBSIZE",
     "quit",
@@ -59,7 +62,18 @@ POLICY_INPUT = (
     "GET a", "GET b", "GET c", "INFO memory", "quit",
 )
 FIFO_INPUT = ("CONFIG SET eviction-policy fifo", *POLICY_INPUT)
-SCENARIOS = ("run", "limit", "expiry", "lru", "fifo")
+CAP_WORKLOAD = (
+    "INFO memory", "SET a 12", "SET b 12", "GET a", "SET c 12",
+    "INFO memory", "EXISTS a", "EXISTS b", "EXISTS c",
+    "SET d 12", "INFO memory", "EXISTS a", "EXISTS b", "EXISTS c", "EXISTS d", "KEYS",
+)
+CAP_FULL_INPUT = (
+    "CONFIG SET maxmemory 12", *CAP_WORKLOAD,
+    "CONFIG SET maxmemory 6", "INFO memory", "EXISTS a", "EXISTS b", "KEYS",
+    "CONFIG SET maxmemory 12", "INFO memory", "EXISTS a", "SET e 12", "INFO memory", "quit",
+)
+CAP_HALF_INPUT = ("CONFIG SET maxmemory 6", *CAP_WORKLOAD, "quit")
+SCENARIOS = ("run", "limit", "expiry", "lru", "fifo", "cap-full", "cap-half")
 
 
 def encode(lines: tuple[str, ...]) -> bytes:
@@ -70,7 +84,9 @@ def input_groups(name: str) -> tuple[tuple[str, ...], ...]:
     """Return the ordered command groups, split only when a real wait is needed."""
     if name == "expiry":
         return EXPIRY_BEFORE, EXPIRY_AFTER
-    for label, lines in (("run", RUN_INPUT), ("limit", LIMIT_INPUT), ("lru", POLICY_INPUT), ("fifo", FIFO_INPUT)):
+    cases = (("run", RUN_INPUT), ("limit", LIMIT_INPUT), ("lru", POLICY_INPUT), ("fifo", FIFO_INPUT),
+             ("cap-full", CAP_FULL_INPUT), ("cap-half", CAP_HALF_INPUT))
+    for label, lines in cases:
         if label == name:
             return (lines,)
     raise ValueError(f"Unknown scenario: {name}")

@@ -45,9 +45,10 @@ quit
 
 ## 구현과 검증
 
-- **사용 순서** · 기존 해시맵에서 값을 한 번 찾으면, 값에 저장된 이중 연결 리스트 노드로 앞·뒤 연결을 바로 갱신합니다. 상한 초과 시 꼬리에서 후보를 골라 공통 삭제 경로로 비웁니다. [정책 코드](cache_store.py) · [상한과 제거 수 검증](docs/verification-limit.md)
+- **사용 순서** · 해시맵이 돌려준 값에서 이중 연결 리스트 노드를 바로 참조합니다. 키가 많아져도 조회가 적중할 때마다 일정한 수의 연결만 바꿔 최신으로 표시할 수 있습니다. 상한을 넘으면 꼬리에서 제거합니다. [정책 코드](cache_store.py) · [상한과 제거 수 검증](docs/verification-limit.md)
 - **만료 순서** · 기존 최소 힙의 루트에서 가장 이른 만료를 확인합니다. 예약 시마다 발급한 번호를 대조해 오래된 만료 기록이 새 값을 지우는 일을 방지합니다. [실제 만료와 덮어쓰기 기록](docs/verification-expire.md)
-- **재사용** · 기존 미션의 `linked_list.py`, `hash_map.py`, `min_heap.py`를 같은 파일로 사용합니다. `main.py`가 실행 진입점이고, 만료와 제거 정책은 `cache_store.py`에 있습니다. [기존 구현 커밋](https://github.com/xorua917/codyssey-mini-redis/tree/10b8d0b354599f088a06b2527b7473ad6ef3679f)
+- **재사용** · `linked_list.py`, `hash_map.py`, `min_heap.py`의 기존 연산만으로 노드 이동과 가장 이른 만료 조회를 구현할 수 있었습니다. 자료구조 파일을 그대로 가져와 기존 회귀 테스트를 재사용했고, 정책은 `cache_store.py`에서 결합합니다. `main.py`가 실행 진입점입니다. [기존 구현 커밋](https://github.com/xorua917/codyssey-mini-redis/tree/10b8d0b354599f088a06b2527b7473ad6ef3679f)
+- **비교 실험** · 12바이트와 그 절반인 6바이트에서 비움 순서를 확인했습니다. 같은 데이터로 해시맵 단독과 정책 적용의 메모리, 동시 만료 비용도 측정했습니다. [상한 절반 비교](docs/cap-comparison.md) · [메모리와 병목 측정](docs/cost-analysis.md)
 
 ## 보너스 과제
 
